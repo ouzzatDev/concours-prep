@@ -787,7 +787,7 @@
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
         </div>
-        <div class="progress-label" id="progress-label">0 / 34 validées</div>
+        <div class="progress-label" id="progress-label">0 / 0 validées</div>
       </div>
     </div>
   </header>
@@ -813,12 +813,14 @@
           <button type="button" class="pill" data-cat="sql">SQL / BDD</button>
           <button type="button" class="pill" data-cat="reseaux">Réseaux &amp; IP</button>
           <button type="button" class="pill" data-cat="dev">Dev / Java / Algo</button>
+          <button type="button" class="pill" data-cat="web">HTML / CSS / JS</button>
+          <button type="button" class="pill" data-cat="uml">Génie Logiciel &amp; UML</button>
           <button type="button" class="pill" data-cat="mtpnet">MTPNET 2016</button>
           <button type="button" class="pill" data-cat="mef">Culture Générale MEF</button>
         </div>
         <div class="toolbar">
           <div>
-            <strong id="qcm-subtitle" style="font-size: 14px;">Tous les QCM (34 questions)</strong>
+            <strong id="qcm-subtitle" style="font-size: 14px;">Tous les QCM</strong>
             <div style="font-size: 12px; color: var(--text-muted);">5 questions par page • Cliquez sur une option puis sur Vérifier.</div>
           </div>
           <div class="toolbar-actions">
@@ -969,11 +971,10 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'concours_mef_it_v4_state';
+      var STORAGE_KEY = 'concours_mef_it_v6_state';
       var THEME_KEY = 'concours_mef_it_v4_theme';
       var PER_PAGE = 5;
 
-      // 34 questions vérifiées en français couvrant toutes les catégories demandées
       var QUESTIONS = [
         // --- SQL / BDD ---
         {
@@ -1219,13 +1220,109 @@
           opts: { A: 'Mohamed Choukri — Agadir', B: 'Tahar Ben Jelloun — Laâyoune', C: 'Abdellatif Laâbi — Errachidia', D: 'Driss Chraïbi — Rabat' },
           ans: 'B',
           exp: 'Tahar Ben Jelloun a remporté le Prix Goncourt en 1987 pour La Nuit sacrée, et l’aéroport Hassan Ier se situe à Laâyoune.'
+        },
+
+        // --- NOUVELLES QUESTIONS : HTML / CSS / JS ---
+        {
+          id: 35, cat: 'web', label: 'HTML / CSS / JS', source: '60 QCM Info — Q1/Q2',
+          q: "Quelle balise HTML crée un lien hypertexte et quel attribut donne un texte alternatif à une image ?",
+          opts: { A: '<link> et title', B: '<a> et alt', C: '<href> et src', D: '<url> et name' },
+          ans: 'B',
+          exp: 'La balise <a> crée un lien hypertexte et l’attribut alt fournit le texte alternatif d’une image <img>.'
+        },
+        {
+          id: 36, cat: 'web', label: 'HTML / CSS / JS', source: '60 QCM Info — Q4/Q5',
+          q: "Quelle déclaration indique un document HTML5 et quel attribut fusionne des colonnes dans un tableau ?",
+          opts: { A: '<!DOCTYPE html> et colspan', B: '<!HTML5> et rowspan', C: '<html5> et merge', D: '<!DOCTYPE 5> et span' },
+          ans: 'A',
+          exp: '<!DOCTYPE html> déclare HTML5 ; colspan fusionne des colonnes et rowspan fusionne des lignes.'
+        },
+        {
+          id: 37, cat: 'web', label: 'HTML / CSS / JS', source: '60 QCM Info — Q10/Q12',
+          q: "En CSS, quel sélecteur cible l'élément d'id « menu » et quelle propriété gère l'espace intérieur de la bordure ?",
+          opts: { A: '.menu et margin', B: '#menu et padding', C: 'menu et border-spacing', D: '*menu et spacing' },
+          ans: 'B',
+          exp: '#menu cible l’id « menu » ; padding gère l’espace intérieur entre le contenu et la bordure.'
+        },
+        {
+          id: 38, cat: 'web', label: 'HTML / CSS / JS', source: '60 QCM Info — Q13/Q16',
+          q: "Quelle valeur de display active Flexbox et quelle position reste fixe par rapport à la fenêtre au défilement ?",
+          opts: { A: 'grid et absolute', B: 'flex et fixed', C: 'block et relative', D: 'inline et sticky' },
+          ans: 'B',
+          exp: 'display: flex active Flexbox ; position: fixed fixe l’élément par rapport à la fenêtre.'
+        },
+        {
+          id: 39, cat: 'web', label: 'HTML / CSS / JS', source: '60 QCM Info — Q27/Q28',
+          q: "En JavaScript, que retourne typeof null et que vaut « 5 » + 3 ?",
+          opts: { A: '"null" et 8', B: '"object" et "53"', C: '"undefined" et NaN', D: '"boolean" et "8"' },
+          ans: 'B',
+          exp: 'typeof null retourne "object" (cas historique JS) et "5" + 3 produit la concaténation "53".'
+        },
+        {
+          id: 40, cat: 'web', label: 'HTML / CSS / JS', source: '60 QCM Info — Q29/Q32',
+          q: "Quel opérateur compare valeur et type en JS, et que retourne Array.prototype.map() ?",
+          opts: { A: '== et un booléen', B: '=== et un nouveau tableau', C: '!= et un seul élément', D: '= et undefined' },
+          ans: 'B',
+          exp: '=== compare strictement la valeur et le type ; map() retourne un nouveau tableau transformé.'
+        },
+
+        // --- NOUVELLES QUESTIONS : DEV / JAVA / ALGO ---
+        {
+          id: 41, cat: 'dev', label: 'Dev / Java / Algo', source: '100 QCM Dev — Q5/Q6',
+          q: "En Python, quelle fonction renvoie la taille d'une liste et quel est le résultat de 7 // 2 ?",
+          opts: { A: 'size() et 3.5', B: 'len() et 3', C: 'count() et 4', D: 'length() et 2' },
+          ans: 'B',
+          exp: 'len() renvoie la longueur d’une liste en Python ; // est la division entière (7 // 2 = 3).'
+        },
+        {
+          id: 42, cat: 'dev', label: 'Dev / Java / Algo', source: '100 QCM Dev — Q15/Q16',
+          q: "Quelle est la complexité au pire cas de la recherche séquentielle, et quelle condition exige la recherche dichotomique ?",
+          opts: { A: 'O(log n) — tableau non trié', B: 'O(n) — tableau trié', C: 'O(n²) — taille paire', D: 'O(1) — sans négatifs' },
+          ans: 'B',
+          exp: 'La recherche séquentielle est en O(n) au pire cas ; la dichotomie exige un tableau trié (O(log n)).'
+        },
+        {
+          id: 43, cat: 'dev', label: 'Dev / Java / Algo', source: '100 QCM Dev — Q23/Q24',
+          q: "Lors d'un passage de paramètre par valeur, que se passe-t-il et que doit comporter une fonction récursive ?",
+          opts: { A: 'Modification directe — pas de condition', B: 'Copie de la valeur — une condition d’arrêt', C: 'Suppression de la variable — une boucle', D: 'Aucune transmission — deux return' },
+          ans: 'B',
+          exp: 'Le passage par valeur transmet une copie ; une fonction récursive doit avoir un cas de base (condition d’arrêt).'
+        },
+        {
+          id: 44, cat: 'dev', label: 'Dev / Java / Algo', source: '100 QCM Dev — Q39/Q43',
+          q: "En POO Java, quelle est la différence entre surcharge (overloading) et redéfinition (overriding) ?",
+          opts: { A: 'La surcharge change la signature (même nom, paramètres différents)', B: 'La surcharge supprime la méthode parente', C: 'La surcharge impose le mot-clé static', D: 'Aucune différence' },
+          ans: 'A',
+          exp: 'L’overloading définit plusieurs méthodes de même nom avec des paramètres différents dans une classe.'
+        },
+
+        // --- NOUVELLES QUESTIONS : GÉNIE LOGICIEL & UML ---
+        {
+          id: 45, cat: 'uml', label: 'Génie Logiciel & UML', source: '100 QCM Dev — Q75/Q76',
+          q: "Dans Scrum, qu'est-ce qu'un sprint et quel est le rôle principal du Product Owner ?",
+          opts: { A: 'Réunion finale — écrire tout le code', B: 'Itération courte à durée fixe — prioriser le backlog', C: 'Document SQL — administrer les serveurs', D: 'Outil Git — valider la facturation' },
+          ans: 'B',
+          exp: 'Un sprint est une itération à durée fixe produisant un incrément ; le Product Owner définit et priorise le backlog.'
+        },
+        {
+          id: 46, cat: 'uml', label: 'Génie Logiciel & UML', source: '100 QCM Dev — Q79/Q80',
+          q: "En UML, quelle est la différence entre un diagramme de classes et un diagramme de séquence ?",
+          opts: { A: 'Classes = structure statique ; Séquence = interactions ordonnées dans le temps', B: 'Classes = réseau ; Séquence = budget', C: 'Classes = tests ; Séquence = SQL', D: 'Ils sont identiques' },
+          ans: 'A',
+          exp: 'Le diagramme de classes décrit les classes, attributs, méthodes et relations ; le diagramme de séquence montre l’ordre chronologique des messages.'
+        },
+        {
+          id: 47, cat: 'uml', label: 'Génie Logiciel & UML', source: '100 QCM Dev — Q82/Q83',
+          q: "En maintenance logicielle et en Merise, que désignent maintenance corrective et MCD ?",
+          opts: { A: 'Ajouter des features — tables physiques', B: 'Corriger les anomalies — entités/associations indépendantes de la technique', C: 'Supprimer le logiciel — code SQL', D: 'Changer d’OS — planning' },
+          ans: 'B',
+          exp: 'La maintenance corrective corrige les anomalies ; le MCD modélise les données indépendamment du SGBD.'
         }
       ];
 
-      // State persisted in localStorage
       var state = {
-        answers: {},    // { [id]: 'A' }
-        verified: {},   // { [id]: true }
+        answers: {},
+        verified: {},
         activeCat: 'all',
         onlyErrors: false,
         page: 1
@@ -1250,9 +1347,7 @@
               state.verified = parsed.verified || {};
             }
           }
-        } catch (e) {
-          // Ignore storage errors
-        }
+        } catch (e) {}
       }
 
       function saveState() {
@@ -1261,9 +1356,7 @@
             answers: state.answers,
             verified: state.verified
           }));
-        } catch (e) {
-          // Ignore storage errors
-        }
+        } catch (e) {}
       }
 
       function applyTheme(mode) {
@@ -1331,6 +1424,8 @@
           sql: 'SQL / BDD',
           reseaux: 'Réseaux & IP',
           dev: 'Dev / Java / Algo',
+          web: 'HTML / CSS / JS',
+          uml: 'Génie Logiciel & UML',
           mtpnet: 'MTPNET 2016',
           mef: 'Culture Générale MEF'
         };
@@ -1449,7 +1544,6 @@
           list.appendChild(card);
         });
 
-        // Pagination buttons
         pag.innerHTML = '';
         if (totalPages > 1) {
           var prev = document.createElement('button');
@@ -1493,7 +1587,6 @@
         }
       }
 
-      // Exam Mode
       function formatTime(sec) {
         var m = Math.floor(sec / 60);
         var s = sec % 60;
@@ -1639,12 +1732,10 @@
         });
       }
 
-      // Wire up UI on DOMContentLoaded
       document.addEventListener('DOMContentLoaded', function () {
         loadState();
         initTheme();
 
-        // Main Tabs
         var tabBtns = document.querySelectorAll('.tab-btn');
         tabBtns.forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -1658,7 +1749,6 @@
           });
         });
 
-        // Category Pills
         var pills = document.querySelectorAll('#category-pills .pill');
         pills.forEach(function (p) {
           p.addEventListener('click', function () {
@@ -1670,14 +1760,12 @@
           });
         });
 
-        // Error-only filter
         document.getElementById('filter-errors').addEventListener('change', function (e) {
           state.onlyErrors = !!e.target.checked;
           state.page = 1;
           renderQcm();
         });
 
-        // Verify current page
         document.getElementById('btn-verify-page').addEventListener('click', function () {
           var filtered = getFilteredQuestions();
           var start = (state.page - 1) * PER_PAGE;
@@ -1691,7 +1779,6 @@
           renderQcm();
         });
 
-        // Reset modal
         var modal = document.getElementById('reset-modal');
         document.getElementById('btn-reset-open').addEventListener('click', function () {
           modal.classList.add('open');
@@ -1709,11 +1796,9 @@
           modal.classList.remove('open');
         });
 
-        // Exam buttons
         document.getElementById('btn-exam-start').addEventListener('click', startExam);
         document.getElementById('btn-exam-submit').addEventListener('click', submitExam);
 
-        // Initial Render
         updateStats();
         renderQcm();
       });
