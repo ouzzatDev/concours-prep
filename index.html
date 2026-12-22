@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prépa Concours IT — MEF / TGR / MTPNET (Technicien 3e Grade)</title>
+  <title>Prépa Concours IT — MEF / TGR / MTPNET</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,864 +13,289 @@
   />
   <script>
     tailwind.config = {
-      darkMode: ['selector', '[data-theme="dark"]'],
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            arabic: ['Cairo', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            arabic: ['Cairo', 'system-ui', 'sans-serif'],
           },
         },
       },
     };
   </script>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-soft: #eef2ff;
-      --success: #059669;
-      --success-soft: #ecfdf5;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --warning: #d97706;
-      --warning-soft: #fffbeb;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 15px -3px rgba(79, 70, 229, 0.12), 0 4px 6px -4px rgba(15, 23, 42, 0.08);
-      --radius: 16px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-alt: #0f172a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
-      --primary: #6366f1;
-      --primary-hover: #818cf8;
-      --primary-soft: rgba(99, 102, 241, 0.16);
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.15);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.15);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.14);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 10px 20px -5px rgba(0, 0, 0, 0.45);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    header {
-      background: linear-gradient(135deg, #4338ca 0%, #2563eb 55%, #0284c7 100%);
-      color: #ffffff;
-      padding: 26px 16px 28px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-    }
-
-    header::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 88% 20%, rgba(255, 255, 255, 0.18), transparent 48%);
-      pointer-events: none;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 16px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-
-    .header-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    .header-sub {
-      margin: 2px 0 0;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-icon {
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.18s ease;
-    }
-
-    .btn-icon:hover {
-      background: rgba(255, 255, 255, 0.24);
-      transform: translateY(-1px);
-    }
-
-    .stats-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 18px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .stats-bar > span {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 4px 11px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
-    }
-
-    .progress-wrap {
-      flex: 1;
-      min-width: 160px;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #34d399, #10b981);
-      transition: width 0.35s ease;
-    }
-
-    main {
-      padding: 20px 0 48px;
-    }
-
-    /* Navigation Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      background: var(--surface);
-      padding: 6px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tab-btn {
-      flex: 1;
-      min-width: 140px;
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* Cards & Controls */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 16px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: rgba(79, 70, 229, 0.35);
-      box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.25);
-    }
-
-    .pills-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .pill {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .pill:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 15px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .btn:hover { background: var(--surface-alt); }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-success {
-      background: var(--success);
-      border-color: var(--success);
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #fff;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--primary-soft);
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .q-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      margin: 0 0 12px;
-    }
-
-    .options-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    label.option-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      cursor: pointer;
-      font-size: 14px;
-      transition: all 0.16s ease;
-    }
-
-    label.option-item:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      transform: translateY(-1px);
-    }
-
-    label.option-item:has(input:checked):not(.is-correct):not(.is-wrong) {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
-    }
-
-    label.option-item input[type="radio"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    label.option-item.is-correct {
-      border-color: var(--success);
-      background: var(--success-soft);
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    label.option-item.is-wrong {
-      border-color: var(--danger);
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    .q-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .feedback {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      border: 1.5px solid transparent;
-      display: none;
-    }
-
-    .feedback.show { display: block; }
-    .feedback.ok { background: var(--success-soft); border-color: var(--success); color: var(--text); }
-    .feedback.ko { background: var(--danger-soft); border-color: var(--danger); color: var(--text); }
-    .feedback.warn { background: var(--warning-soft); border-color: var(--warning); color: var(--text); }
-
-    /* Pagination */
-    .pagination {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 18px;
-    }
-
-    .page-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      min-width: 38px;
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .page-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .page-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Exam Mode */
-    .exam-timer {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .exam-report {
-      text-align: center;
-      padding: 24px;
-      background: var(--primary-soft);
-      border: 2px solid var(--primary);
-      border-radius: var(--radius);
-      margin-bottom: 18px;
-    }
-
-    /* Darija Fiches RTL */
-    .rtl {
-      direction: rtl;
-      text-align: right;
-      font-family: 'Cairo', 'Inter', sans-serif;
-    }
-
-    .frame-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-      gap: 8px;
-      margin: 14px 0 8px;
-      direction: ltr;
-    }
-
-    .frame-cell {
-      background: var(--surface-alt);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .frame-cell .f-name { font-weight: 700; font-size: 13px; }
-    .frame-cell .f-size { font-size: 11px; color: var(--muted); }
-    .frame-cell.tag-tpid { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .frame-cell.tag-tpid .f-size { color: rgba(255, 255, 255, 0.85); }
-    .frame-cell.tag-tci { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .frame-cell.tag-tci .f-size { color: rgba(255, 255, 255, 0.85); }
-
-    .tci-grid {
-      display: grid;
-      grid-template-columns: 3fr 1fr 8fr;
-      gap: 8px;
-      margin: 10px 0 14px;
-      direction: ltr;
-    }
-
-    .tci-cell {
-      padding: 9px 10px;
-      border-radius: 10px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .tci-pcp { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-    .tci-dei { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .tci-vid { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 16px 0 32px;
-    }
-  </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
 
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-badge">IT / MEF</div>
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-950 via-indigo-950 to-blue-900 text-white shadow-lg border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-sm tracking-wide">
+            IT/MEF
+          </div>
           <div>
-            <h1 class="header-title">Prépa Concours Informatique</h1>
-            <p class="header-sub">Techniciens 3e Grade — MEF • TGR • MTPNET • Développement</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Prépa Concours Informatique</h1>
+            <p class="text-xs sm:text-sm text-indigo-200">Techniciens 3e Grade • MEF • TGR • MTPNET • Développement</p>
           </div>
         </div>
-        <div class="header-actions">
-          <button type="button" class="btn-icon" id="theme-toggle">🌙 Mode sombre</button>
-          <button type="button" class="btn-icon" id="reset-all-btn">↺ Réinitialiser</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="theme-toggle"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/20 transition cursor-pointer">
+            🌙 Sombre
+          </button>
+          <button type="button" id="reset-open"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-500/20 hover:bg-rose-500/30 border border-rose-300/30 text-rose-100 transition cursor-pointer">
+            ↺ Réinitialiser
+          </button>
         </div>
       </div>
 
-      <div class="stats-bar">
-        <span id="stat-answered">Répondu : 0 / 0</span>
-        <span id="stat-correct">Bonnes : 0</span>
-        <span id="stat-pct">Score : 0%</span>
-        <div class="progress-wrap" aria-label="Progression">
-          <div class="progress-fill" id="progress-fill"></div>
+      <!-- Stats & Progress -->
+      <div class="mt-5 flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-semibold">
+        <span id="stat-answered" class="px-3 py-1 rounded-full bg-white/10 border border-white/15">Répondu : 0 / 0</span>
+        <span id="stat-correct" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/30 text-emerald-200">Bonnes : 0</span>
+        <span id="stat-pct" class="px-3 py-1 rounded-full bg-indigo-500/25 border border-indigo-300/30 text-indigo-100">Score : 0%</span>
+        <div class="flex-1 min-w-[160px] h-2.5 rounded-full bg-white/15 overflow-hidden">
+          <div id="progress-fill" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-300 transition-all duration-300"></div>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Onglets principaux -->
-    <nav class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="qcm">📝 QCM Global (Paginé)</button>
-      <button type="button" class="tab-btn" data-tab="exam">⏱️ Examen Blanc (60 min)</button>
-      <button type="button" class="tab-btn" data-tab="fiches">📚 Fiches Darija (RTL)</button>
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Tabs -->
+    <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <button type="button" data-tab="qcm"
+        class="tab-btn py-2.5 px-4 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow transition cursor-pointer">
+        📝 QCM Global (Paginé)
+      </button>
+      <button type="button" data-tab="exam"
+        class="tab-btn py-2.5 px-4 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+        ⏱️ Examen Blanc (60 min)
+      </button>
+      <button type="button" data-tab="fiches"
+        class="tab-btn py-2.5 px-4 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+        📚 Fiches Darija (RTL)
+      </button>
     </nav>
 
-    <!-- ===================================== -->
-    <!-- ONGLET 1 : QCM GLOBAL PAGINÉ          -->
-    <!-- ===================================== -->
-    <section id="tab-qcm" class="tab-panel active">
-      <div class="card">
-        <div class="pills-row" id="category-pills"></div>
-        <div class="toolbar">
-          <div style="font-size:13px; color:var(--muted);" id="qcm-subtitle">Chargement...</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn" id="toggle-errors-btn">Afficher uniquement les erreurs</button>
-            <button type="button" class="btn btn-primary" id="verify-page-btn">✓ Vérifier la page</button>
+    <!-- TAB 1: QCM -->
+    <section id="tab-qcm" class="space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div id="category-pills" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <div id="qcm-subtitle" class="text-sm font-medium text-slate-500 dark:text-slate-400">Chargement...</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="toggle-errors-btn"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+              Afficher uniquement les erreurs
+            </button>
+            <button type="button" id="verify-page-btn"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+              ✓ Vérifier la page
+            </button>
           </div>
         </div>
       </div>
 
-      <div id="qcm-list"></div>
-      <div class="pagination" id="pagination"></div>
+      <div id="qcm-list" class="space-y-4"></div>
+      <div id="pagination" class="flex flex-wrap items-center justify-center gap-2 pt-2"></div>
     </section>
 
-    <!-- ===================================== -->
-    <!-- ONGLET 2 : EXAMEN BLANC (60 MIN)      -->
-    <!-- ===================================== -->
-    <section id="tab-exam" class="tab-panel">
-      <div class="card">
-        <div class="toolbar" style="margin-bottom:0;">
-          <div>
-            <h2 style="margin:0 0 4px; font-size:18px;">Simulation Examen Blanc</h2>
-            <p style="margin:0; font-size:13px; color:var(--muted);">
-              20 questions aléatoires parmi tous les domaines — Chronomètre 60 minutes.
-            </p>
-          </div>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <span class="exam-timer" id="exam-timer">60:00</span>
-            <button type="button" class="btn btn-primary" id="start-exam-btn">Démarrer / Nouveau</button>
-            <button type="button" class="btn btn-success" id="submit-exam-btn" style="display:none;">Soumettre l'examen</button>
-          </div>
+    <!-- TAB 2: EXAMEN BLANC -->
+    <section id="tab-exam" class="hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-extrabold">Simulation Examen Blanc</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">20 questions aléatoires — Chronomètre 60 minutes.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="exam-timer" class="px-4 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold text-lg tabular-nums border border-indigo-200 dark:border-indigo-800">
+            60:00
+          </span>
+          <button type="button" id="start-exam-btn"
+            class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer">
+            Démarrer / Nouveau
+          </button>
+          <button type="button" id="submit-exam-btn"
+            class="hidden px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+            Soumettre l'examen
+          </button>
         </div>
       </div>
 
-      <div id="exam-report" class="exam-report" style="display:none;"></div>
-      <div id="exam-list"></div>
+      <div id="exam-report" class="hidden bg-indigo-50 dark:bg-indigo-950/60 border-2 border-indigo-500 rounded-2xl p-6 text-center"></div>
+      <div id="exam-list" class="space-y-4"></div>
     </section>
 
-    <!-- ===================================== -->
-    <!-- ONGLET 3 : FICHES DESIGN PATTERNS RTL -->
-    <!-- ===================================== -->
-    <section id="tab-fiches" class="tab-panel rtl">
-      <div class="card">
-        <h2 style="margin-top:0;">1. IEEE 802.1Q — VLAN Tagging (+4 octets)</h2>
-        <p>
-          باش Switch واحد يفرق بين بزاف ديال الـ <strong>VLANs</strong> (مثلاً VLAN 10 Informatique، VLAN 20 Finance)،
-          كنزيدو للـ Ethernet Frame واحد الـ <strong>VLAN Tag</strong> حجمو <strong>4 octets</strong> بين MAC Source و Type/Length:
+    <!-- TAB 3: FICHES RTL -->
+    <section id="tab-fiches" class="hidden space-y-4 font-arabic" dir="rtl">
+      <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <h2 class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">1. IEEE 802.1Q — VLAN Tagging (+4 octets)</h2>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          باش Switch واحد يفرق بين بزاف ديال الـ <strong>VLANs</strong> (مثلاً VLAN 10 Informatique، VLAN 20 Finance)، كنزيدو للـ Ethernet Frame واحد الـ <strong>VLAN Tag</strong> حجمو <strong>4 octets</strong> بين MAC Source و Type/Length:
         </p>
 
-        <div class="frame-row">
-          <div class="frame-cell"><span class="f-name">MAC Dest</span><span class="f-size">6 octets</span></div>
-          <div class="frame-cell"><span class="f-name">MAC Src</span><span class="f-size">6 octets</span></div>
-          <div class="frame-cell tag-tpid"><span class="f-name">TPID (0x8100)</span><span class="f-size">2 octets</span></div>
-          <div class="frame-cell tag-tci"><span class="f-name">TCI</span><span class="f-size">2 octets (16 bits)</span></div>
-          <div class="frame-cell"><span class="f-name">Type/Length</span><span class="f-size">2 octets</span></div>
-          <div class="frame-cell"><span class="f-name">Data + FCS</span><span class="f-size">Données</span></div>
+        <div dir="ltr" class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center font-sans text-xs">
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold">MAC Dest</div><div class="text-slate-500">6 octets</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold">MAC Src</div><div class="text-slate-500">6 octets</div>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-600 text-white font-bold">
+            TPID (0x8100)<div class="font-normal text-indigo-100">2 octets</div>
+          </div>
+          <div class="p-3 rounded-xl bg-blue-600 text-white font-bold">
+            TCI<div class="font-normal text-blue-100">2 octets</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold">Type/Length</div><div class="text-slate-500">2 octets</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="font-bold">Data + FCS</div><div class="text-slate-500">Données</div>
+          </div>
         </div>
 
-        <p style="margin-bottom:6px;"><strong>تفصيل TCI (16 bits):</strong></p>
-        <div class="tci-grid">
-          <div class="tci-cell tci-pcp">PCP — 3 bits (Priorité)</div>
-          <div class="tci-cell tci-dei">DEI — 1 bit</div>
-          <div class="tci-cell tci-vid">VLAN ID — 12 bits (1 → 4094)</div>
+        <div dir="ltr" class="grid grid-cols-12 gap-2 text-center font-sans text-xs font-bold">
+          <div class="col-span-3 p-2.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300">PCP (3 bits)</div>
+          <div class="col-span-2 p-2.5 rounded-xl bg-rose-100 text-rose-900 border border-rose-300">DEI (1 bit)</div>
+          <div class="col-span-7 p-2.5 rounded-xl bg-blue-100 text-blue-900 border border-blue-300">VLAN ID (12 bits: 1 → 4094)</div>
         </div>
-        <ul style="margin:0; padding-right:18px; font-size:14px;">
-          <li><strong>VLAN ID (12 bits):</strong> كيعطي 4096 قيمة (0 و 4095 محجوزين، العادية من 1 حتى 4094).</li>
-          <li><strong>TPID = 0x8100:</strong> علامة كتقول للـ Switch راه هاد Trame فيها VLAN Tag.</li>
-        </ul>
-      </div>
+      </article>
 
-      <div class="card">
-        <h2 style="margin-top:0;">2. SQL &amp; Bases de données (Oracle)</h2>
-        <ul style="margin:0; padding-right:18px; font-size:14px;">
-          <li><strong>WHERE vs HAVING:</strong> <code>WHERE</code> كتفلتري السطور قبل <code>GROUP BY</code>، و <code>HAVING</code> كتفلتري المجموعات من بعد <code>GROUP BY</code>.</li>
-          <li><strong>DELETE vs TRUNCATE vs DROP:</strong> <code>DELETE</code> كيمسح سطور (قابل لـ ROLLBACK)، <code>TRUNCATE</code> كيخوي الطابلة، <code>DROP</code> كيمسح الطابلة والبنية كاملة.</li>
-          <li><strong>Privilèges:</strong> <code>GRANT</code> كتعطي الحقوق، <code>WITH GRANT OPTION</code> كتسمح للمستخدم يعطي نفس الحق لغيرو، <code>ROLE</code> كيجمع بزاف ديال الـ privilèges.</li>
-          <li><strong>Transactions:</strong> <code>COMMIT</code> كتفاليدي، <code>ROLLBACK</code> كتلغي، <code>LOCK</code> كتمنع التعديل المتزامن.</li>
+      <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-2">
+        <h2 class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">2. SQL &amp; Bases de données (Oracle)</h2>
+        <ul class="list-disc pr-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+          <li><strong>WHERE vs HAVING:</strong> WHERE كتفلتري قبل GROUP BY، و HAVING كتفلتري المجموعات من بعد GROUP BY.</li>
+          <li><strong>DELETE vs TRUNCATE vs DROP:</strong> DELETE سطور، TRUNCATE كيخوي الطابلة، DROP كيمسح الطابلة والبنية كاملة.</li>
+          <li><strong>Transactions:</strong> COMMIT تثبيت، ROLLBACK إلغاء، GRANT إعطاء الصلاحيات.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="card">
-        <h2 style="margin-top:0;">3. Réseaux &amp; Modèle OSI</h2>
-        <ul style="margin:0; padding-right:18px; font-size:14px;">
-          <li><strong>Modèle OSI (7 couches):</strong> Physique, Liaison (Switch / MAC), Réseau (Routeur / IP), Transport (TCP/UDP), Session, Présentation, Application.</li>
-          <li><strong>Ports connus:</strong> HTTP = 80, HTTPS = 443, FTP = 21, SSH = 22, SMTP = 25, DNS = 53.</li>
-          <li><strong>Réseau /24:</strong> فيه 256 عنوان، و<strong>254</strong> hôtes utilisables (كنحيدو عنوان الشبكة و عنوان البث Broadcast).</li>
+      <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-2">
+        <h2 class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">3. Réseaux &amp; Culture Générale MEF</h2>
+        <ul class="list-disc pr-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+          <li><strong>Ports:</strong> HTTP = 80، HTTPS = 443، FTP = 21، SSH = 22، SMTP = 25، DNS = 53.</li>
+          <li><strong>LOF 130.13:</strong> دخلت حيز التنفيذ فـ 1 يناير 2016 • TVA العادية = 20% • Bank Al-Maghrib • ACAPS • CMR.</li>
         </ul>
-      </div>
-
-      <div class="card">
-        <h2 style="margin-top:0;">4. Culture Générale MEF (المغرب)</h2>
-        <ul style="margin:0; padding-right:18px; font-size:14px;">
-          <li><strong>LOF 130.13:</strong> القانون التنظيمي للمالية، دخل حيز التنفيذ فـ <strong>1 janvier 2016</strong>.</li>
-          <li><strong>TVA (Taux normal):</strong> 20%.</li>
-          <li><strong>Bank Al-Maghrib:</strong> مسؤولة على السياسة النقدية.</li>
-          <li><strong>ACAPS:</strong> مراقبة قطاع التأمينات والاحتياط الاجتماعي.</li>
-          <li><strong>CMR:</strong> الصندوق المغربي للتقاعد (الموظفين).</li>
-        </ul>
-      </div>
+      </article>
     </section>
   </main>
 
-  <footer>
-    Plateforme autonome HTML/CSS/JS — Sauvegarde automatique locale (localStorage).
-  </footer>
+  <!-- Reset Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-extrabold">Réinitialiser la progression ?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Toutes vos réponses enregistrées et votre score seront effacés.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="reset-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 cursor-pointer">Annuler</button>
+        <button type="button" id="reset-confirm" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Confirmer</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'concours_it_mef_state_v2';
-      const THEME_KEY = 'concours_it_mef_theme_v2';
+      const STORAGE_KEY = 'concours_it_mef_tailwind_v1';
+      const THEME_KEY = 'concours_it_mef_theme_v1';
       const PAGE_SIZE = 5;
 
-      // Banque de questions QCM (Français)
       const QUESTIONS = [
-        // --- HTML / CSS ---
-        { id: 'h1', cat: 'HTML / CSS', q: 'Quelle balise HTML crée un lien hypertexte ?', opts: ['<link>', '<a>', '<href>', '<url>'], ans: 1, exp: 'La balise <a> avec l’attribut href permet de créer un lien hypertexte.' },
-        { id: 'h2', cat: 'HTML / CSS', q: 'Quel attribut donne un texte alternatif à une image ?', opts: ['title', 'src', 'alt', 'name'], ans: 2, exp: 'L’attribut alt fournit un texte alternatif pour l’accessibilité et si l’image ne se charge pas.' },
-        { id: 'h3', cat: 'HTML / CSS', q: 'Quelle balise crée une liste numérotée ?', opts: ['<ul>', '<li>', '<dl>', '<ol>'], ans: 3, exp: '<ol> (ordered list) crée une liste numérotée, contrairement à <ul> (liste à puces).' },
-        { id: 'h4', cat: 'HTML / CSS', q: 'Quelle déclaration indique un document HTML5 ?', opts: ['<!DOCTYPE html>', '<html5>', '<!HTML5>', '<DOCTYPE 5>'], ans: 0, exp: '<!DOCTYPE html> est la déclaration standard pour HTML5.' },
-        { id: 'h5', cat: 'HTML / CSS', q: 'Quel attribut fusionne des colonnes dans un tableau HTML ?', opts: ['rowspan', 'colspan', 'merge', 'span'], ans: 1, exp: 'colspan fusionne horizontalement plusieurs colonnes.' },
-        { id: 'h6', cat: 'HTML / CSS', q: 'Quel type de champ masque la saisie utilisateur ?', opts: ['hidden', 'secret', 'text', 'password'], ans: 3, exp: '<input type="password"> masque les caractères saisis.' },
-        { id: 'c1', cat: 'HTML / CSS', q: 'Que signifie CSS ?', opts: ['Cascading Style Sheets', 'Creative Style System', 'Computer Style Sheets', 'Colorful Sheet Style'], ans: 0, exp: 'CSS signifie Cascading Style Sheets (feuilles de style en cascade).' },
-        { id: 'c2', cat: 'HTML / CSS', q: 'Quel sélecteur CSS cible l’élément d’id "menu" ?', opts: ['.menu', 'menu', '#menu', '*menu'], ans: 2, exp: 'Le dièse (#) cible un identifiant unique (id).' },
-        { id: 'c3', cat: 'HTML / CSS', q: 'Quelle propriété gère l’espace à l’intérieur de la bordure ?', opts: ['margin', 'spacing', 'border-spacing', 'padding'], ans: 3, exp: 'padding définit la marge interne entre le contenu et la bordure.' },
-        { id: 'c4', cat: 'HTML / CSS', q: 'Quelle position CSS reste fixe par rapport à la fenêtre pendant le défilement ?', opts: ['relative', 'static', 'absolute', 'fixed'], ans: 3, exp: 'position: fixed fixe l’élément par rapport au viewport.' },
-
-        // --- Java / JS ---
-        { id: 'j1', cat: 'Java / JS', q: 'En Java, quel mot-clé permet d’hériter d’une classe ?', opts: ['implements', 'extends', 'inherits', 'super'], ans: 1, exp: 'extends est utilisé pour l’héritage entre classes en Java.' },
-        { id: 'j2', cat: 'Java / JS', q: 'Quelle est la taille d’un type int en Java ?', opts: ['8 bits', '16 bits', '32 bits', '64 bits'], ans: 2, exp: 'En Java, un int occupe toujours 32 bits (4 octets).' },
-        { id: 'j3', cat: 'Java / JS', q: 'Comment comparer le contenu de deux chaînes String en Java ?', opts: ['==', 'equals()', '=', 'same()'], ans: 1, exp: 'equals() compare le contenu des objets String, alors que == compare les références.' },
-        { id: 'j4', cat: 'Java / JS', q: 'Quelle collection Java refuse les doublons ?', opts: ['HashSet', 'ArrayList', 'LinkedList', 'Vector'], ans: 0, exp: 'Un Set (comme HashSet) n’accepte pas d’éléments en double.' },
-        { id: 'j5', cat: 'Java / JS', q: 'Quel bloc s’exécute normalement, avec ou sans exception ?', opts: ['try', 'catch', 'finally', 'throw'], ans: 2, exp: 'Le bloc finally est toujours exécuté pour libérer les ressources.' },
-        { id: 'js1', cat: 'Java / JS', q: 'En JavaScript, quel mot-clé déclare une constante ?', opts: ['var', 'const', 'let', 'static'], ans: 1, exp: 'const déclare une référence qui ne peut pas être réassignée.' },
-        { id: 'js2', cat: 'Java / JS', q: 'Que retourne typeof null en JavaScript ?', opts: ['"null"', '"undefined"', '"object"', '"boolean"'], ans: 2, exp: 'Historiquement, typeof null retourne "object" en JavaScript.' },
-        { id: 'js3', cat: 'Java / JS', q: 'Que vaut "5" + 3 en JavaScript ?', opts: ['8', 'NaN', 'une erreur', '"53"'], ans: 3, exp: 'L’opérateur + effectue une concaténation dès qu’un opérande est une chaîne.' },
-        { id: 'js4', cat: 'Java / JS', q: 'Quel opérateur compare à la fois la valeur et le type ?', opts: ['===', '==', '=', '!='], ans: 0, exp: '=== est l’opérateur d’égalité stricte (valeur et type).' },
-        { id: 'js5', cat: 'Java / JS', q: 'Que convertit JSON.parse() ?', opts: ['un objet en texte', 'un tableau en nombre', 'un texte JSON en valeur JavaScript', 'du HTML en JSON'], ans: 2, exp: 'JSON.parse() analyse une chaîne JSON pour créer un objet ou une valeur JS.' },
-
-        // --- Algorithmique ---
-        { id: 'a1', cat: 'Algorithmique', q: 'Quelle structure fonctionne en LIFO (Last In, First Out) ?', opts: ['File', 'Pile', 'Liste chaînée', 'Arbre'], ans: 1, exp: 'La pile (Stack) suit le principe LIFO : le dernier entré est le premier sorti.' },
-        { id: 'a2', cat: 'Algorithmique', q: 'Quelle structure fonctionne en FIFO (First In, First Out) ?', opts: ['Pile', 'Graphe', 'Arbre', 'File'], ans: 3, exp: 'La file (Queue) suit le principe FIFO : le premier entré est le premier sorti.' },
-        { id: 'a3', cat: 'Algorithmique', q: 'Complexité de la recherche dichotomique au pire cas ?', opts: ['O(log n)', 'O(n)', 'O(n²)', 'O(1)'], ans: 0, exp: 'La dichotomie divise l’espace de recherche par 2 à chaque étape : O(log n).' },
-        { id: 'a4', cat: 'Algorithmique', q: 'La recherche dichotomique exige un tableau :', opts: ['vide', 'sans nombres négatifs', 'trié', 'de taille paire'], ans: 2, exp: 'Le tableau doit impérativement être trié.' },
-        { id: 'a5', cat: 'Algorithmique', q: 'Complexité du tri à bulles au pire cas ?', opts: ['O(n)', 'O(n²)', 'O(log n)', 'O(n log n)'], ans: 1, exp: 'Avec deux boucles imbriquées, le tri à bulles est en O(n²) au pire cas.' },
-        { id: 'a6', cat: 'Algorithmique', q: 'Quelle boucle exécute toujours son corps au moins une fois ?', opts: ['Pour', 'Tant que', 'Aucune', 'Répéter… jusqu’à'], ans: 3, exp: 'Répéter… jusqu’à (do…while) évalue la condition à la fin.' },
-        { id: 'a7', cat: 'Algorithmique', q: 'Que vaut 17 mod 5 ?', opts: ['3', '4', '2', '5'], ans: 2, exp: '17 = 5 × 3 + 2, donc le reste de la division entière est 2.' },
-
-        // --- SQL / BDD ---
-        { id: 's1', cat: 'SQL / BDD', q: 'Quelle clause SQL filtre les groupes après GROUP BY ?', opts: ['HAVING', 'WHERE', 'ORDER BY', 'DISTINCT'], ans: 0, exp: 'HAVING s’applique aux résultats agrégés produits par GROUP BY.' },
-        { id: 's2', cat: 'SQL / BDD', q: 'Quelle commande supprime définitivement une table et sa structure ?', opts: ['DELETE', 'TRUNCATE', 'REMOVE', 'DROP TABLE'], ans: 3, exp: 'DROP TABLE supprime les données et la définition de la table.' },
-        { id: 's3', cat: 'SQL / BDD', q: 'Quelle jointure garde toutes les lignes de la table de gauche ?', opts: ['LEFT JOIN', 'INNER JOIN', 'RIGHT JOIN', 'CROSS JOIN'], ans: 0, exp: 'LEFT JOIN conserve toutes les lignes de la table de gauche même sans correspondance.' },
-        { id: 's4', cat: 'SQL / BDD', q: 'En Oracle, l’ordre ROLLBACK permet de :', opts: ['valider une transaction', 'insérer des données', 'supprimer une table', 'annuler une transaction'], ans: 3, exp: 'ROLLBACK annule les modifications non validées de la transaction en cours.' },
-        { id: 's5', cat: 'SQL / BDD', q: 'La commande SQL GRANT sert à :', opts: ['annuler une transaction', 'donner des droits', 'retirer des droits', 'valider une transaction'], ans: 1, exp: 'GRANT attribue des privilèges à un utilisateur ou un rôle.' },
-        { id: 's6', cat: 'SQL / BDD', q: 'Une clé primaire est :', opts: ['toujours un texte', 'unique et non nulle', 'facultativement en double', 'toujours étrangère'], ans: 1, exp: 'La clé primaire identifie de façon unique chaque ligne (UNIQUE + NOT NULL).' },
-        { id: 's7', cat: 'SQL / BDD', q: 'Que fait une commande UPDATE sans clause WHERE ?', opts: ['Elle ne modifie aucune ligne', 'Elle modifie toutes les lignes de la table', 'Elle provoque une erreur', 'Elle modifie uniquement la première ligne'], ans: 1, exp: 'Sans WHERE, l’UPDATE s’applique à l’ensemble des enregistrements de la table.' },
-
-        // --- Réseaux ---
-        { id: 'r1', cat: 'Réseaux', q: 'Combien d’octets IEEE 802.1Q ajoute-t-il à une trame Ethernet ?', opts: ['2 octets', '4 octets', '6 octets', '8 octets'], ans: 1, exp: 'IEEE 802.1Q ajoute 4 octets : TPID (2 octets, 0x8100) + TCI (2 octets).' },
-        { id: 'r2', cat: 'Réseaux', q: 'Combien de couches compte le modèle OSI ?', opts: ['4', '5', '6', '7'], ans: 3, exp: 'Le modèle OSI comporte 7 couches.' },
-        { id: 'r3', cat: 'Réseaux', q: 'À quelle couche OSI travaille un routeur ?', opts: ['Réseau', 'Physique', 'Liaison', 'Session'], ans: 0, exp: 'Le routeur opère à la couche 3 (Réseau) en utilisant les adresses IP.' },
-        { id: 'r4', cat: 'Réseaux', q: 'Quel protocole attribue automatiquement les adresses IP ?', opts: ['DNS', 'DHCP', 'FTP', 'SMTP'], ans: 1, exp: 'DHCP (Dynamic Host Configuration Protocol) attribue dynamiquement les IP.' },
-        { id: 'r5', cat: 'Réseaux', q: 'Quel est le port par défaut de HTTPS ?', opts: ['443', '80', '21', '25'], ans: 0, exp: 'HTTPS utilise le port TCP 443 (HTTP utilise le port 80).' },
-        { id: 'r6', cat: 'Réseaux', q: 'Combien d’hôtes utilisables dans un réseau /24 ?', opts: ['256', '254', '255', '128'], ans: 1, exp: '2^(32-24) - 2 = 256 - 2 = 254 hôtes utilisables.' },
-        { id: 'r7', cat: 'Réseaux', q: 'Quel protocole de transport assure la fiabilité ?', opts: ['UDP', 'IP', 'TCP', 'ICMP'], ans: 2, exp: 'TCP est orienté connexion et garantit la livraison fiable des données.' },
-
-        // --- Génie Logiciel & UML ---
-        { id: 'u1', cat: 'Génie Logiciel & UML', q: 'Que signifie UML ?', opts: ['Universal Machine Language', 'United Markup Language', 'Unique Modeling Logic', 'Unified Modeling Language'], ans: 3, exp: 'UML signifie Unified Modeling Language.' },
-        { id: 'u2', cat: 'Génie Logiciel & UML', q: 'Dans Scrum, un sprint est :', opts: ['une réunion de fin de projet', 'une itération courte à durée fixe', 'un document de spécifications', 'un outil de versionnement'], ans: 1, exp: 'Un sprint est une itération à durée fixe (1 à 4 semaines) produisant un incrément.' },
-        { id: 'u3', cat: 'Génie Logiciel & UML', q: 'Un diagramme de séquence représente :', opts: ['les interactions entre objets ordonnées dans le temps', 'la hiérarchie des classes', 'les tables de la base de données', 'le budget du projet'], ans: 0, exp: 'Le diagramme de séquence montre l’ordre chronologique des messages échangés.' },
-        { id: 'u4', cat: 'Génie Logiciel & UML', q: 'La maintenance corrective consiste à :', opts: ['ajouter des fonctionnalités', 'adapter le logiciel à un nouvel environnement', 'corriger les anomalies constatées', 'supprimer le logiciel'], ans: 2, exp: 'La maintenance corrective corrige les bugs et anomalies.' },
-        { id: 'u5', cat: 'Génie Logiciel & UML', q: 'Dans la méthode Merise, le MCD représente :', opts: ['les tables physiques', 'les entités et associations indépendamment de la technique', 'le code SQL', 'l’architecture réseau'], ans: 1, exp: 'Le Modèle Conceptuel de Données décrit les données indépendamment du SGBD.' },
-
-        // --- Culture Générale MEF ---
-        { id: 'm1', cat: 'Culture Gén. MEF', q: 'Quel est le taux de droit commun de TVA au Maroc ?', opts: ['15%', '20%', '10%', '14%'], ans: 1, exp: 'Le taux normal de la TVA au Maroc est de 20%.' },
-        { id: 'm2', cat: 'Culture Gén. MEF', q: 'Quel est l’organisme responsable de la politique monétaire au Maroc ?', opts: ['Le Ministère des Finances', 'Bank Al-Maghrib', 'AMMC', 'La TGR'], ans: 1, exp: 'Bank Al-Maghrib est la banque centrale chargée de la politique monétaire.' },
-        { id: 'm3', cat: 'Culture Gén. MEF', q: 'Quelle est la date d’entrée en vigueur de la loi organique des finances n° 130.13 ?', opts: ['1er janvier 2014', '1er janvier 2015', '1er janvier 2016', '1er janvier 2017'], ans: 2, exp: 'La LOF 130.13 est entrée en vigueur le 1er janvier 2016.' },
-        { id: 'm4', cat: 'Culture Gén. MEF', q: 'Le déficit budgétaire d’un pays se produit lorsque :', opts: ['Recettes > Dépenses', 'Dépenses = Recettes', 'Dépenses > Recettes', 'Aucune des réponses'], ans: 2, exp: 'Il y a déficit budgétaire quand les dépenses de l’État dépassent ses recettes.' },
-        { id: 'm5', cat: 'Culture Gén. MEF', q: 'Quel organisme gère le régime de retraite de base des fonctionnaires au Maroc ?', opts: ['CNSS', 'CIMR', 'CMR', 'CNOPS'], ans: 2, exp: 'La Caisse Marocaine des Retraites (CMR) gère la retraite des fonctionnaires.' },
-        { id: 'm6', cat: 'Culture Gén. MEF', q: 'Quelle institution contrôle le secteur des assurances au Maroc ?', opts: ['ACAPS', 'Bank Al-Maghrib', 'Cour des Comptes', 'HCP'], ans: 0, exp: 'L’ACAPS contrôle les assurances et la prévoyance sociale.' },
-        { id: 'm7', cat: 'Culture Gén. MEF', q: 'Quel est le fleuve le plus long du Maroc ?', opts: ['Oum Er-Rbia', 'Drâa', 'Loukkos', 'Sebou'], ans: 1, exp: 'L’Oued Drâa est le plus long fleuve du Maroc (~1 100 km).' },
-        { id: 'm8', cat: 'Culture Gén. MEF', q: 'Quelle est la date de célébration du Nouvel An Amazigh au Maroc ?', opts: ['2 janvier', '11 janvier', '14 janvier', '1er janvier'], ans: 2, exp: 'Le Nouvel An Amazigh (Id Yennayer) est célébré le 14 janvier.' },
-        { id: 'm9', cat: 'Culture Gén. MEF', q: 'L’aéroport Hassan Premier se trouve à :', opts: ['Laâyoune', 'Errachidia', 'Agadir', 'Dakhla'], ans: 0, exp: 'L’aéroport Hassan Ier dessert la ville de Laâyoune.' }
+        { id: 'h1', cat: 'HTML / CSS', q: 'Quelle balise HTML crée un lien hypertexte ?', opts: ['<link>', '<a>', '<href>', '<url>'], ans: 1, exp: 'La balise <a> avec href crée un lien hypertexte.' },
+        { id: 'h2', cat: 'HTML / CSS', q: 'Quel attribut donne un texte alternatif à une image ?', opts: ['title', 'src', 'alt', 'name'], ans: 2, exp: 'alt fournit un texte alternatif pour l’accessibilité.' },
+        { id: 'h3', cat: 'HTML / CSS', q: 'Quelle balise crée une liste numérotée ?', opts: ['<ul>', '<li>', '<dl>', '<ol>'], ans: 3, exp: '<ol> crée une liste numérotée.' },
+        { id: 'h4', cat: 'HTML / CSS', q: 'Quelle déclaration indique un document HTML5 ?', opts: ['<!DOCTYPE html>', '<html5>', '<!HTML5>', '<DOCTYPE 5>'], ans: 0, exp: '<!DOCTYPE html> est la déclaration HTML5.' },
+        { id: 'h5', cat: 'HTML / CSS', q: 'Quel sélecteur CSS cible l’élément d’id "menu" ?', opts: ['.menu', 'menu', '#menu', '*menu'], ans: 2, exp: '#menu cible l’identifiant unique menu.' },
+        { id: 'h6', cat: 'HTML / CSS', q: 'Quelle propriété gère l’espace à l’intérieur de la bordure ?', opts: ['margin', 'spacing', 'border-spacing', 'padding'], ans: 3, exp: 'padding définit l’espace intérieur.' },
+        { id: 'j1', cat: 'Java / JS', q: 'En Java, quel mot-clé permet d’hériter d’une classe ?', opts: ['implements', 'extends', 'inherits', 'super'], ans: 1, exp: 'extends est utilisé pour l’héritage entre classes.' },
+        { id: 'j2', cat: 'Java / JS', q: 'Quelle est la taille d’un type int en Java ?', opts: ['8 bits', '16 bits', '32 bits', '64 bits'], ans: 2, exp: 'int occupe 32 bits en Java.' },
+        { id: 'j3', cat: 'Java / JS', q: 'Comment comparer le contenu de deux chaînes String en Java ?', opts: ['==', 'equals()', '=', 'same()'], ans: 1, exp: 'equals() compare le contenu.' },
+        { id: 'j4', cat: 'Java / JS', q: 'En JavaScript, quel mot-clé déclare une constante ?', opts: ['var', 'const', 'let', 'static'], ans: 1, exp: 'const déclare une constante.' },
+        { id: 'j5', cat: 'Java / JS', q: 'Que retourne typeof null en JavaScript ?', opts: ['"null"', '"undefined"', '"object"', '"boolean"'], ans: 2, exp: 'typeof null retourne "object".' },
+        { id: 'j6', cat: 'Java / JS', q: 'Quel opérateur compare à la fois la valeur et le type ?', opts: ['===', '==', '=', '!='], ans: 0, exp: '=== vérifie valeur et type.' },
+        { id: 'a1', cat: 'Algorithmique', q: 'Quelle structure fonctionne en LIFO ?', opts: ['File', 'Pile', 'Liste chaînée', 'Arbre'], ans: 1, exp: 'La pile (Stack) suit LIFO.' },
+        { id: 'a2', cat: 'Algorithmique', q: 'Quelle structure fonctionne en FIFO ?', opts: ['Pile', 'Graphe', 'Arbre', 'File'], ans: 3, exp: 'La file (Queue) suit FIFO.' },
+        { id: 'a3', cat: 'Algorithmique', q: 'Complexité de la recherche dichotomique au pire cas ?', opts: ['O(log n)', 'O(n)', 'O(n²)', 'O(1)'], ans: 0, exp: 'La dichotomie est en O(log n).' },
+        { id: 'a4', cat: 'Algorithmique', q: 'Complexité du tri à bulles au pire cas ?', opts: ['O(n)', 'O(n²)', 'O(log n)', 'O(n log n)'], ans: 1, exp: 'Le tri à bulles est en O(n²).' },
+        { id: 'a5', cat: 'Algorithmique', q: 'Que vaut 17 mod 5 ?', opts: ['3', '4', '2', '5'], ans: 2, exp: '17 = 5×3 + 2, donc reste 2.' },
+        { id: 's1', cat: 'SQL / BDD', q: 'Quelle clause SQL filtre les groupes après GROUP BY ?', opts: ['HAVING', 'WHERE', 'ORDER BY', 'DISTINCT'], ans: 0, exp: 'HAVING filtre après GROUP BY.' },
+        { id: 's2', cat: 'SQL / BDD', q: 'Quelle commande supprime définitivement une table ?', opts: ['DELETE', 'TRUNCATE', 'REMOVE', 'DROP TABLE'], ans: 3, exp: 'DROP TABLE supprime structure et données.' },
+        { id: 's3', cat: 'SQL / BDD', q: 'Quelle jointure garde toutes les lignes de la table de gauche ?', opts: ['LEFT JOIN', 'INNER JOIN', 'RIGHT JOIN', 'CROSS JOIN'], ans: 0, exp: 'LEFT JOIN conserve la table de gauche.' },
+        { id: 's4', cat: 'SQL / BDD', q: 'Que fait un UPDATE sans clause WHERE ?', opts: ['Rien', 'Modifie toutes les lignes', 'Erreur', 'Modifie la 1re ligne'], ans: 1, exp: 'Sans WHERE, toutes les lignes sont modifiées.' },
+        { id: 'r1', cat: 'Réseaux', q: 'Combien d’octets IEEE 802.1Q ajoute-t-il à une trame Ethernet ?', opts: ['2 octets', '4 octets', '6 octets', '8 octets'], ans: 1, exp: 'TPID (2o) + TCI (2o) = 4 octets.' },
+        { id: 'r2', cat: 'Réseaux', q: 'Combien de couches compte le modèle OSI ?', opts: ['4', '5', '6', '7'], ans: 3, exp: 'Le modèle OSI compte 7 couches.' },
+        { id: 'r3', cat: 'Réseaux', q: 'À quelle couche OSI travaille un routeur ?', opts: ['Réseau', 'Physique', 'Liaison', 'Session'], ans: 0, exp: 'Couche 3 (Réseau).' },
+        { id: 'r4', cat: 'Réseaux', q: 'Quel protocole attribue automatiquement les IP ?', opts: ['DNS', 'DHCP', 'FTP', 'SMTP'], ans: 1, exp: 'DHCP attribue dynamiquement les IP.' },
+        { id: 'r5', cat: 'Réseaux', q: 'Combien d’hôtes utilisables dans un réseau /24 ?', opts: ['256', '254', '255', '128'], ans: 1, exp: '256 - 2 = 254 hôtes utilisables.' },
+        { id: 'u1', cat: 'Génie Logiciel & UML', q: 'Que signifie UML ?', opts: ['Universal Machine Language', 'United Markup Language', 'Unique Modeling Logic', 'Unified Modeling Language'], ans: 3, exp: 'Unified Modeling Language.' },
+        { id: 'u2', cat: 'Génie Logiciel & UML', q: 'Dans Scrum, un sprint est :', opts: ['Réunion finale', 'Itération courte à durée fixe', 'Cahier des charges', 'Outil Git'], ans: 1, exp: 'Itération à durée fixe.' },
+        { id: 'u3', cat: 'Génie Logiciel & UML', q: 'Dans Merise, le MCD représente :', opts: ['Tables physiques', 'Entités et associations', 'Code SQL', 'Réseau'], ans: 1, exp: 'Modèle Conceptuel de Données.' },
+        { id: 'm1', cat: 'Culture Gén. MEF', q: 'Quel est le taux normal de TVA au Maroc ?', opts: ['15%', '20%', '10%', '14%'], ans: 1, exp: 'TVA normale = 20%.' },
+        { id: 'm2', cat: 'Culture Gén. MEF', q: 'Qui gère la politique monétaire au Maroc ?', opts: ['Finances', 'Bank Al-Maghrib', 'AMMC', 'TGR'], ans: 1, exp: 'Bank Al-Maghrib.' },
+        { id: 'm3', cat: 'Culture Gén. MEF', q: 'Entrée en vigueur de la LOF 130.13 ?', opts: ['1er janv 2014', '1er janv 2015', '1er janv 2016', '1er janv 2017'], ans: 2, exp: '1er janvier 2016.' },
+        { id: 'm4', cat: 'Culture Gén. MEF', q: 'Quel organisme gère la retraite des fonctionnaires ?', opts: ['CNSS', 'CIMR', 'CMR', 'CNOPS'], ans: 2, exp: 'CMR (Caisse Marocaine des Retraites).' }
       ];
 
       const CATEGORIES = ['Toutes', ...Array.from(new Set(QUESTIONS.map(q => q.cat)))];
+      const letters = ['A', 'B', 'C', 'D'];
 
-      // State persisted in localStorage
-      let state = {
-        answers: {},   // { qId: optionIndex }
-        verified: {},  // { qId: true }
-        activeCat: 'Toutes',
-        page: 1,
-        onlyErrors: false
-      };
-
-      // Exam Mode state (session)
-      let examState = {
-        questions: [],
-        answers: {},
-        submitted: false,
-        secondsLeft: 3600,
-        timerId: null
-      };
+      let state = { answers: {}, verified: {}, activeCat: 'Toutes', page: 1, onlyErrors: false };
+      let examState = { questions: [], answers: {}, submitted: false, secondsLeft: 3600, timerId: null };
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              state.answers = parsed.answers || {};
-              state.verified = parsed.verified || {};
-            }
+            const p = JSON.parse(raw);
+            state.answers = p.answers || {};
+            state.verified = p.verified || {};
           }
         } catch (e) {}
       }
 
       function saveState() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            answers: state.answers,
-            verified: state.verified
-          }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: state.answers, verified: state.verified }));
         } catch (e) {}
       }
 
-      // Theme
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('theme-toggle').textContent = isDark ? '☀️ Clair' : '🌙 Sombre';
+      }
+
       function initTheme() {
         const saved = localStorage.getItem(THEME_KEY) || 'light';
-        document.documentElement.setAttribute('data-theme', saved);
-        updateThemeBtn(saved);
-      }
-
-      function updateThemeBtn(theme) {
-        const btn = document.getElementById('theme-toggle');
-        btn.textContent = theme === 'dark' ? '☀️ Mode clair' : '🌙 Mode sombre';
-      }
-
-      document.getElementById('theme-toggle').addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem(THEME_KEY, next);
-        updateThemeBtn(next);
-      });
-
-      document.getElementById('reset-all-btn').addEventListener('click', () => {
-        state.answers = {};
-        state.verified = {};
-        state.onlyErrors = false;
-        state.page = 1;
-        saveState();
-        document.getElementById('toggle-errors-btn').textContent = 'Afficher uniquement les erreurs';
-        renderQcm();
-      });
-
-      // Tabs
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        applyTheme(saved);
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+          const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+          localStorage.setItem(THEME_KEY, next);
+          applyTheme(next);
         });
-      });
+      }
 
-      // Stats
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
       function updateStats() {
         const total = QUESTIONS.length;
-        const answeredCount = Object.keys(state.answers).length;
-        let correctCount = 0;
-        QUESTIONS.forEach(q => {
-          if (state.answers[q.id] === q.ans) correctCount++;
-        });
-        const pct = total ? Math.round((correctCount / total) * 100) : 0;
-        document.getElementById('stat-answered').textContent = `Répondu : ${answeredCount} / ${total}`;
-        document.getElementById('stat-correct').textContent = `Bonnes : ${correctCount}`;
+        const ansCount = Object.keys(state.answers).length;
+        let correct = 0;
+        QUESTIONS.forEach(q => { if (state.answers[q.id] === q.ans) correct++; });
+        const pct = total ? Math.round((correct / total) * 100) : 0;
+        document.getElementById('stat-answered').textContent = `Répondu : ${ansCount} / ${total}`;
+        document.getElementById('stat-correct').textContent = `Bonnes : ${correct}`;
         document.getElementById('stat-pct').textContent = `Score : ${pct}%`;
-        document.getElementById('progress-fill').style.width = `${Math.round((answeredCount / total) * 100)}%`;
+        document.getElementById('progress-fill').style.width = `${Math.round((ansCount / total) * 100)}%`;
       }
 
-      // Filtering
-      function getFilteredQuestions() {
+      function getFiltered() {
         return QUESTIONS.filter(q => {
           const catOk = state.activeCat === 'Toutes' || q.cat === state.activeCat;
           const errOk = !state.onlyErrors || (state.verified[q.id] && state.answers[q.id] !== q.ans);
@@ -882,99 +307,82 @@
         const wrap = document.getElementById('category-pills');
         wrap.innerHTML = '';
         CATEGORIES.forEach(cat => {
+          const count = cat === 'Toutes' ? QUESTIONS.length : QUESTIONS.filter(q => q.cat === cat).length;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'pill' + (state.activeCat === cat ? ' active' : '');
-          const count = cat === 'Toutes' ? QUESTIONS.length : QUESTIONS.filter(q => q.cat === cat).length;
+          const active = state.activeCat === cat;
+          btn.className = `px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
+            active
+              ? 'bg-indigo-600 text-white border-indigo-600'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+          }`;
           btn.textContent = `${cat} (${count})`;
-          btn.addEventListener('click', () => {
-            state.activeCat = cat;
-            state.page = 1;
-            renderQcm();
-          });
+          btn.addEventListener('click', () => { state.activeCat = cat; state.page = 1; renderQcm(); });
           wrap.appendChild(btn);
         });
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
       }
 
       function renderQcm() {
         renderPills();
         updateStats();
 
-        const filtered = getFilteredQuestions();
+        const filtered = getFiltered();
         const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
         if (state.page > totalPages) state.page = totalPages;
 
         const start = (state.page - 1) * PAGE_SIZE;
         const pageItems = filtered.slice(start, start + PAGE_SIZE);
-
-        document.getElementById('qcm-subtitle').textContent =
-          `${filtered.length} question(s) — Page ${state.page} / ${totalPages}`;
+        document.getElementById('qcm-subtitle').textContent = `${filtered.length} question(s) — Page ${state.page} / ${totalPages}`;
 
         const list = document.getElementById('qcm-list');
         list.innerHTML = '';
 
-        if (pageItems.length === 0) {
-          list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">
-            Aucune question à afficher pour ce filtre.
-          </div>`;
+        if (!pageItems.length) {
+          list.innerHTML = '<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500">Aucune question pour ce filtre.</div>';
         }
 
-        const letters = ['A', 'B', 'C', 'D'];
-
         pageItems.forEach((q, idx) => {
-          const globalNum = start + idx + 1;
           const userAns = state.answers[q.id];
-          const isVerified = !!state.verified[q.id];
+          const isVer = !!state.verified[q.id];
 
           const card = document.createElement('article');
-          card.className = 'card';
+          card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4';
 
-          let optionsHtml = '';
-          q.opts.forEach((opt, oIdx) => {
-            let cls = 'option-item';
-            if (isVerified) {
-              if (oIdx === q.ans) cls += ' is-correct';
-              else if (userAns === oIdx) cls += ' is-wrong';
+          const optsHtml = q.opts.map((opt, oIdx) => {
+            let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:border-indigo-400';
+            if (isVer) {
+              if (oIdx === q.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 font-bold';
+              else if (userAns === oIdx) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 font-bold';
+            } else if (userAns === oIdx) {
+              cls = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 ring-2 ring-indigo-500/20';
             }
-            const checked = userAns === oIdx ? 'checked' : '';
-            optionsHtml += `
-              <label class="${cls}">
-                <input type="radio" name="q_${q.id}" value="${oIdx}" ${checked} />
-                <span><strong>${letters[oIdx]}</strong> — ${escapeHtml(opt)}</span>
+            return `
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition ${cls}">
+                <input type="radio" name="q_${q.id}" value="${oIdx}" ${userAns === oIdx ? 'checked' : ''} class="w-4 h-4 accent-indigo-600 cursor-pointer" />
+                <span class="text-sm"><strong>${letters[oIdx]}</strong> — ${escapeHtml(opt)}</span>
               </label>
             `;
-          });
+          }).join('');
 
-          let fbClass = 'feedback';
           let fbHtml = '';
-          if (isVerified) {
+          if (isVer) {
             if (userAns === undefined) {
-              fbClass += ' show warn';
-              fbHtml = `⚠️ Veuillez sélectionner une réponse avant de vérifier.`;
+              fbHtml = '<div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-400 text-amber-900 dark:text-amber-200 text-sm">⚠️ Sélectionnez une réponse avant de vérifier.</div>';
             } else if (userAns === q.ans) {
-              fbClass += ' show ok';
-              fbHtml = `✅ <strong>Bonne réponse (${letters[q.ans]}) !</strong> ${escapeHtml(q.exp)}`;
+              fbHtml = `<div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500 text-emerald-900 dark:text-emerald-200 text-sm">✅ <strong>Bonne réponse (${letters[q.ans]}) !</strong> ${escapeHtml(q.exp)}</div>`;
             } else {
-              fbClass += ' show ko';
-              fbHtml = `❌ <strong>Réponse incorrecte.</strong> La bonne réponse est <strong>${letters[q.ans]}</strong>. ${escapeHtml(q.exp)}`;
+              fbHtml = `<div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-500 text-rose-900 dark:text-rose-200 text-sm">❌ <strong>Incorrect.</strong> Bonne réponse : <strong>${letters[q.ans]}</strong>. ${escapeHtml(q.exp)}</div>`;
             }
           }
 
           card.innerHTML = `
-            <span class="badge">${escapeHtml(q.cat)}</span>
-            <h3 class="q-title">Q${globalNum}. ${escapeHtml(q.q)}</h3>
-            <div class="options-list">${optionsHtml}</div>
-            <div class="q-actions">
-              <button type="button" class="btn btn-primary btn-verify">Vérifier</button>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${escapeHtml(q.cat)}</span>
+            <h3 class="text-base sm:text-lg font-bold">Q${start + idx + 1}. ${escapeHtml(q.q)}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="btn-verify px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer">Vérifier</button>
             </div>
-            <div class="${fbClass}">${fbHtml}</div>
+            ${fbHtml}
           `;
 
           card.querySelectorAll(`input[name="q_${q.id}"]`).forEach(radio => {
@@ -982,7 +390,7 @@
               state.answers[q.id] = Number(radio.value);
               delete state.verified[q.id];
               saveState();
-              updateStats();
+              renderQcm();
             });
           });
 
@@ -998,51 +406,38 @@
         // Pagination
         const pag = document.getElementById('pagination');
         pag.innerHTML = '';
-
-        const prev = document.createElement('button');
-        prev.type = 'button';
-        prev.className = 'page-btn';
-        prev.textContent = '← Précédent';
-        prev.disabled = state.page <= 1;
-        prev.addEventListener('click', () => {
-          state.page--;
-          renderQcm();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        pag.appendChild(prev);
-
         for (let p = 1; p <= totalPages; p++) {
           const b = document.createElement('button');
           b.type = 'button';
-          b.className = 'page-btn' + (p === state.page ? ' active' : '');
+          b.className = `w-10 h-10 rounded-xl text-sm font-bold border transition cursor-pointer ${
+            p === state.page
+              ? 'bg-indigo-600 text-white border-indigo-600'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+          }`;
           b.textContent = p;
-          b.addEventListener('click', () => {
-            state.page = p;
-            renderQcm();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          });
+          b.addEventListener('click', () => { state.page = p; renderQcm(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
           pag.appendChild(b);
         }
-
-        const next = document.createElement('button');
-        next.type = 'button';
-        next.className = 'page-btn';
-        next.textContent = 'Suivant →';
-        next.disabled = state.page >= totalPages;
-        next.addEventListener('click', () => {
-          state.page++;
-          renderQcm();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        pag.appendChild(next);
       }
 
-      document.getElementById('verify-page-btn').addEventListener('click', () => {
-        const filtered = getFilteredQuestions();
-        const start = (state.page - 1) * PAGE_SIZE;
-        filtered.slice(start, start + PAGE_SIZE).forEach(q => {
-          state.verified[q.id] = true;
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.className = 'tab-btn py-2.5 px-4 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer';
+          });
+          btn.className = 'tab-btn py-2.5 px-4 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow transition cursor-pointer';
+          ['qcm', 'exam', 'fiches'].forEach(id => {
+            document.getElementById('tab-' + id).classList.toggle('hidden', id !== btn.dataset.tab);
+          });
         });
+      });
+
+      // Filters & Verify page
+      document.getElementById('verify-page-btn').addEventListener('click', () => {
+        const filtered = getFiltered();
+        const start = (state.page - 1) * PAGE_SIZE;
+        filtered.slice(start, start + PAGE_SIZE).forEach(q => { state.verified[q.id] = true; });
         saveState();
         renderQcm();
       });
@@ -1050,126 +445,94 @@
       document.getElementById('toggle-errors-btn').addEventListener('click', (e) => {
         state.onlyErrors = !state.onlyErrors;
         state.page = 1;
-        e.target.textContent = state.onlyErrors
-          ? 'Afficher toutes les questions'
-          : 'Afficher uniquement les erreurs';
+        e.target.textContent = state.onlyErrors ? 'Afficher toutes les questions' : 'Afficher uniquement les erreurs';
         renderQcm();
       });
 
-      // =====================================
-      // EXAMEN BLANC (60 min / 20 questions)
-      // =====================================
-      function formatTime(sec) {
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      }
+      // Modal Reset
+      const modal = document.getElementById('reset-modal');
+      document.getElementById('reset-open').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('reset-cancel').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('reset-confirm').addEventListener('click', () => {
+        state.answers = {}; state.verified = {}; state.onlyErrors = false; state.page = 1;
+        saveState();
+        document.getElementById('toggle-errors-btn').textContent = 'Afficher uniquement les erreurs';
+        modal.classList.add('hidden');
+        renderQcm();
+      });
 
-      function shuffle(arr) {
-        const copy = arr.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
+      // Exam Mode
+      function formatTime(s) {
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
       }
 
       function startExam() {
         if (examState.timerId) clearInterval(examState.timerId);
-        examState.questions = shuffle(QUESTIONS).slice(0, 20);
+        const copy = QUESTIONS.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        examState.questions = copy.slice(0, 20);
         examState.answers = {};
         examState.submitted = false;
         examState.secondsLeft = 3600;
-
-        document.getElementById('exam-timer').textContent = formatTime(examState.secondsLeft);
-        document.getElementById('exam-report').style.display = 'none';
-        document.getElementById('submit-exam-btn').style.display = 'inline-block';
-
+        document.getElementById('exam-timer').textContent = formatTime(3600);
+        document.getElementById('exam-report').classList.add('hidden');
+        document.getElementById('submit-exam-btn').classList.remove('hidden');
         examState.timerId = setInterval(() => {
           examState.secondsLeft--;
           document.getElementById('exam-timer').textContent = formatTime(Math.max(0, examState.secondsLeft));
           if (examState.secondsLeft <= 0) submitExam();
         }, 1000);
-
         renderExam();
       }
 
       function submitExam() {
-        if (examState.timerId) {
-          clearInterval(examState.timerId);
-          examState.timerId = null;
-        }
+        if (examState.timerId) { clearInterval(examState.timerId); examState.timerId = null; }
         examState.submitted = true;
-        document.getElementById('submit-exam-btn').style.display = 'none';
-
+        document.getElementById('submit-exam-btn').classList.add('hidden');
         let score = 0;
-        examState.questions.forEach(q => {
-          if (examState.answers[q.id] === q.ans) score++;
-        });
+        examState.questions.forEach(q => { if (examState.answers[q.id] === q.ans) score++; });
         const total = examState.questions.length;
         const pct = Math.round((score / total) * 100);
-        const report = document.getElementById('exam-report');
-        report.style.display = 'block';
-        report.innerHTML = `
-          <h2 style="margin:0 0 8px;">Résultat Final : ${score} / ${total} (${pct}%)</h2>
-          <p style="margin:0; color:var(--muted);">
-            ${pct >= 70 ? '🎉 Excellent travail ! Vous êtes prêt pour le concours.' : pct >= 50 ? '👍 Bon niveau, révisez les erreurs ci-dessous.' : '📚 Continuez la révision avec les fiches et le QCM global.'}
-          </p>
-        `;
+        const rep = document.getElementById('exam-report');
+        rep.classList.remove('hidden');
+        rep.innerHTML = `<h3 class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-300">Résultat : ${score} / ${total} (${pct}%)</h3>`;
         renderExam();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function renderExam() {
         const list = document.getElementById('exam-list');
         list.innerHTML = '';
-        const letters = ['A', 'B', 'C', 'D'];
-
         examState.questions.forEach((q, idx) => {
           const userAns = examState.answers[q.id];
           const card = document.createElement('article');
-          card.className = 'card';
-
-          let optionsHtml = '';
-          q.opts.forEach((opt, oIdx) => {
-            let cls = 'option-item';
+          card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3';
+          const optsHtml = q.opts.map((opt, oIdx) => {
+            let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70';
             if (examState.submitted) {
-              if (oIdx === q.ans) cls += ' is-correct';
-              else if (userAns === oIdx) cls += ' is-wrong';
+              if (oIdx === q.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 font-bold';
+              else if (userAns === oIdx) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 font-bold';
+            } else if (userAns === oIdx) {
+              cls = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50';
             }
-            const checked = userAns === oIdx ? 'checked' : '';
-            const disabled = examState.submitted ? 'disabled' : '';
-            optionsHtml += `
-              <label class="${cls}">
-                <input type="radio" name="ex_${q.id}" value="${oIdx}" ${checked} ${disabled} />
-                <span><strong>${letters[oIdx]}</strong> — ${escapeHtml(opt)}</span>
+            return `
+              <label class="flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer ${cls}">
+                <input type="radio" name="ex_${q.id}" value="${oIdx}" ${userAns === oIdx ? 'checked' : ''} ${examState.submitted ? 'disabled' : ''} class="w-4 h-4 accent-indigo-600" />
+                <span class="text-sm"><strong>${letters[oIdx]}</strong> — ${escapeHtml(opt)}</span>
               </label>
             `;
-          });
+          }).join('');
 
-          let fbHtml = '';
-          if (examState.submitted) {
-            const ok = userAns === q.ans;
-            fbHtml = `<div class="feedback show ${ok ? 'ok' : 'ko'}">
-              ${ok ? '✅ Bonne réponse.' : `❌ Bonne réponse : <strong>${letters[q.ans]}</strong>.`} ${escapeHtml(q.exp)}
-            </div>`;
-          }
+          const fb = examState.submitted
+            ? `<div class="p-3 rounded-xl text-sm ${userAns === q.ans ? 'bg-emerald-50 text-emerald-900 border border-emerald-400' : 'bg-rose-50 text-rose-900 border border-rose-400'}">${userAns === q.ans ? '✅ Bonne réponse.' : `❌ Réponse : ${letters[q.ans]}.`} ${escapeHtml(q.exp)}</div>`
+            : '';
 
-          card.innerHTML = `
-            <span class="badge">${escapeHtml(q.cat)}</span>
-            <h3 class="q-title">Q${idx + 1}. ${escapeHtml(q.q)}</h3>
-            <div class="options-list">${optionsHtml}</div>
-            ${fbHtml}
-          `;
-
+          card.innerHTML = `<span class="text-xs font-bold text-indigo-600">${escapeHtml(q.cat)}</span><h3 class="font-bold">Q${idx + 1}. ${escapeHtml(q.q)}</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>${fb}`;
           if (!examState.submitted) {
-            card.querySelectorAll(`input[name="ex_${q.id}"]`).forEach(radio => {
-              radio.addEventListener('change', () => {
-                examState.answers[q.id] = Number(radio.value);
-              });
-            });
+            card.querySelectorAll(`input[name="ex_${q.id}"]`).forEach(r => r.addEventListener('change', () => { examState.answers[q.id] = Number(r.value); }));
           }
-
           list.appendChild(card);
         });
       }
@@ -1177,7 +540,6 @@
       document.getElementById('start-exam-btn').addEventListener('click', startExam);
       document.getElementById('submit-exam-btn').addEventListener('click', submitExam);
 
-      // Init
       loadState();
       initTheme();
       renderQcm();
